@@ -47,5 +47,25 @@ search_file = queries/busqueda.sql
 ; Si usas partial, en queries/busqueda.sql cambia  "= ?"  por  "LIKE ?".
 search_mode = exact
 
+; Reporte "Acciones de barreras" (menu Reportes, o Ctrl+B).
+; Debe llevar DOS signos ? en este orden: fecha de inicio y fecha de fin.
+barriers_file = queries/barreras.sql
+
 [app]
 title = Consulta de Boletos Pagados - Estacionamiento
+
+[pdf]
+; Tamano de letra del reporte PDF.
+;   auto  = el mas grande que quepa en la hoja (entre min y max de abajo)
+;   o un numero fijo, por ejemplo:  12
+; Si lo ves chico al imprimir, sube min_font_size o pon un numero fijo aqui.
+font_size = auto
+min_font_size = 9
+max_font_size = 16
+
+; Hoja:  A4 | A3 | A5 | Letter | Legal | Tabloid
+; Con muchas columnas, A3 da bastante mas espacio (si tu impresora lo soporta).
+page_size = A4
+
+; Orientacion:  landscape (horizontal) | portrait (vertical)
+orientation = landscape

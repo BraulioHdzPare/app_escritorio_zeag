@@ -7,7 +7,7 @@ de texto plano sin tocar el código ni el .exe.
 
 import configparser
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 
@@ -54,6 +54,7 @@ class QueryConfig:
     all: str
     search: str
     search_mode: str
+    barriers: str = ""  # reporte de acciones de barreras (2 params: inicio, fin)
 
 
 @dataclass
@@ -62,10 +63,22 @@ class AppConfig:
 
 
 @dataclass
+class PdfConfig:
+    """Opciones de la exportación a PDF (sección [pdf] de config.ini)."""
+
+    font_size: int = 0  # 0 = automático (el mayor que quepa)
+    page_size: str = "A4"
+    orientation: str = "landscape"
+    min_font_size: int = 9
+    max_font_size: int = 16
+
+
+@dataclass
 class Config:
     db: DbConfig
     query: QueryConfig
     app: AppConfig
+    pdf: PdfConfig = field(default_factory=PdfConfig)
 
     def is_configured(self) -> bool:
         """True si parece que el usuario ya llenó lo mínimo en config.ini."""
@@ -130,6 +143,10 @@ search = SELECT NumeroBoleto, FechaEntrada, FechaSalida, Importe, FormaPago, Caj
 ; Modo de busqueda:  exact  (coincidencia exacta)  |  partial (coincidencia parcial)
 ; Si usas partial, en la consulta 'search' cambia  "= ?"  por  "LIKE ?".
 search_mode = exact
+
+; Reporte "Acciones de barreras" (menu Reportes). Debe llevar DOS signos ?
+; en este orden: fecha de inicio y fecha de fin.
+barriers_file = queries/barreras.sql
 
 [app]
 title = Consulta de Boletos Pagados - Estacionamiento
@@ -200,8 +217,18 @@ def load_config() -> Config:
         all=_read_query(parser, base, "all", "all_file"),
         search=_read_query(parser, base, "search", "search_file"),
         search_mode=parser.get("query", "search_mode", fallback="exact").strip(),
+        barriers=_read_query(parser, base, "barriers", "barriers_file"),
     )
     app = AppConfig(
         title=parser.get("app", "title", fallback="Consulta de Boletos Pagados").strip()
     )
-    return Config(db=db, query=query, app=app)
+    # font_size acepta "auto" (o vacío) además de un número.
+    tam = parser.get("pdf", "font_size", fallback="auto").strip().lower()
+    pdf = PdfConfig(
+        font_size=0 if tam in ("", "auto") else _get_int(parser, "pdf", "font_size", 0),
+        page_size=parser.get("pdf", "page_size", fallback="A4").strip().upper(),
+        orientation=parser.get("pdf", "orientation", fallback="landscape").strip().lower(),
+        min_font_size=_get_int(parser, "pdf", "min_font_size", 9),
+        max_font_size=_get_int(parser, "pdf", "max_font_size", 16),
+    )
+    return Config(db=db, query=query, app=app, pdf=pdf)
