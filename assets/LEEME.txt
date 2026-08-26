@@ -1,0 +1,20 @@
+ICONO DE LA APLICACION
+======================
+
+Coloca aqui el icono con el nombre EXACTO:  app.ico
+
+Propiedades recomendadas del archivo .ico:
+- Formato: .ico  (obligatorio para el icono del .exe; PNG/SVG no sirven aqui).
+- Tamanos incluidos en el .ico: 16, 24, 32, 48, 64, 128 y 256 px (cuadrados).
+- Profundidad: 32 bits (RGBA) con transparencia.
+- Proporcion: 1:1 (cuadrado).
+
+Como generarlo desde un PNG grande (1024x1024) o un SVG, con ImageMagick:
+    magick app.png -define icon:auto-resize=256,128,64,48,32,16 app.ico
+
+Tambien puedes usar cualquier convertidor online "PNG a ICO".
+
+Una vez que exista assets\app.ico:
+- build_exe.bat lo usara automaticamente como icono del .exe
+  y lo incrustara para mostrarlo en la ventana y la barra de tareas.
+- En modo desarrollo (python main.py) tambien se muestra en la ventana.

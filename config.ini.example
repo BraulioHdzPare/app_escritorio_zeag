@@ -1,0 +1,51 @@
+; ============================================================
+;  PLANTILLA de configuracion (ParcoPSur)
+;
+;  COMO USARLA:
+;    1. Copia este archivo y renombra la copia a  config.ini
+;    2. Llena tus datos reales de conexion en config.ini
+;
+;  config.ini NO se sube al repositorio (esta en .gitignore) porque
+;  contiene la contrasena en texto plano.
+; ============================================================
+
+[database]
+; Driver ODBC instalado en esta PC. Lo mas comun:
+;   ODBC Driver 18 for SQL Server   (recomendado)
+;   ODBC Driver 17 for SQL Server
+driver = ODBC Driver 17 for SQL Server
+
+; Servidor SQL: IP o nombre.
+; Ejemplos:  192.168.1.10   |   SERVIDOR\SQLEXPRESS   |   192.168.1.10,1433
+server = CAMBIAR_IP_DEL_SERVIDOR
+
+; Nombre de la base de datos
+database = CAMBIAR_NOMBRE_BD
+
+; Tipo de autenticacion:  sql  (usuario y contrasena)  |  windows  (sesion de Windows)
+auth = sql
+
+; Solo si auth = sql . Usa un usuario de SOLO LECTURA.
+username = CAMBIAR_USUARIO
+password = CAMBIAR_CONTRASENA
+
+; Cifrado de la conexion (el Driver 18 lo exige por defecto).
+; Si el servidor no tiene certificado valido, deja trust_server_certificate = yes
+encrypt = yes
+trust_server_certificate = yes
+
+; Tiempo maximo de espera por consulta, en segundos (sube si tu consulta es lenta).
+query_timeout = 60
+
+[query]
+; Las consultas viven en archivos .sql externos (ruta relativa a este config.ini).
+; Edita esos archivos con un editor de SQL; aqui solo se referencian.
+all_file = queries/listado.sql
+search_file = queries/busqueda.sql
+
+; Modo de busqueda:  exact  (coincidencia exacta)  |  partial (coincidencia parcial)
+; Si usas partial, en queries/busqueda.sql cambia  "= ?"  por  "LIKE ?".
+search_mode = exact
+
+[app]
+title = Consulta de Boletos Pagados - Estacionamiento

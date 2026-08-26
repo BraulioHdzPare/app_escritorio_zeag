@@ -1,0 +1,66 @@
+# ============================================================
+#  CREDENCIALES  -- NUNCA subir al repositorio
+# ============================================================
+# config.ini contiene servidor, usuario y contrasena en texto plano.
+# Se versiona config.ini.example (sin credenciales) como plantilla.
+config.ini
+
+# ============================================================
+#  Entorno virtual
+# ============================================================
+.venv/
+venv/
+env/
+ENV/
+
+# ============================================================
+#  Python
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+pip-log.txt
+
+# ============================================================
+#  PyInstaller (artefactos de compilacion del .exe)
+# ============================================================
+build/
+dist/
+*.spec
+*.manifest
+
+# ============================================================
+#  Herramientas / pruebas
+# ============================================================
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ============================================================
+#  Editores e IDEs
+# ============================================================
+.vscode/
+.idea/
+*.swp
+*~
+
+# ============================================================
+#  Windows
+# ============================================================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ============================================================
+#  Exportaciones generadas por la app (resultados de consultas)
+#  Nota: los .sql de queries/ SI se versionan (no coinciden con esto).
+# ============================================================
+*.xlsx
+*.csv
