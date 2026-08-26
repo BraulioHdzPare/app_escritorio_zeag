@@ -613,7 +613,7 @@ Catálogos **codificados dentro del SQL** como `CASE`, no en tablas:
 
 | Catálogo | Traducción |
 |---|---|
-| `Id_Location` → **Equipo de pago** (`Opms`) | `1–5` y `7–12` → Entradas 1–12; `53` → Entrada 13; `13–22` → Salidas 1–10; `23` → TPV; `24–47` → Cajeros 1–24; caso especial `PayMethod = 103` con `Id_Location = 24` → "Parco"; cualquier otro → "Otro". |
+| `Id_Location` → **Equipo de pago** (`Opms`) | `1–12` → Entradas 1–12; `53` → Entrada 13; `13–22` → Salidas 1–10; `23` → TPV; `24–47` → Cajeros 1–24; caso especial `PayMethod = 103` con `Id_Location = 24` → "Parco"; cualquier otro → "Otro". ⚠️ El `6` está mapeado en `listado.sql` pero **no** en `busqueda.sql` (ver §6). |
 | `RebateType` → **Descuento** (`Opms`) | 1 Guardería · 2 DEXFIT · 3 Empleado · 4 Administración · 5 Hotel Aloft · 6 Casino · 7 Kavak · 8 Mercadito · 9 Garage 290 · 10 Wework · 11 Planet · 12 Sin Costo. |
 | `virtual_parking_id` → **Equipo** (`janus`) | `4–15` → E1–E12; `16–25` → S1–S10. **Sin `ELSE`**: cualquier otro id se muestra vacío. |
 
@@ -1108,6 +1108,10 @@ escritura.
 - La condición `PayMethod = 103` con `Id_Location = 24` se traduce como **"Parco"** y tiene
   prioridad sobre la lectura normal de "Cajero 1": es una regla de negocio específica del
   sitio, no un error del `CASE`.
+- ⚠️ **Los `CASE` de `listado.sql` y `busqueda.sql` están desalineados**: `Id_Location = 6`
+  ("Entrada 6") se dio de alta solo en `listado.sql`. Un pago de ese equipo aparece como
+  "Entrada 6" en el listado pero como **"Otro"** al buscar el boleto. Al tocar un catálogo
+  hay que replicar el cambio en **ambos** archivos.
 - El `INNER JOIN` con las transacciones de tipo 20 implica que **un pago sin registro de
   entrada no aparece** en el listado. Si un boleto "no sale" en la app pero sí existe en la
   base, ese join es lo primero que hay que revisar.

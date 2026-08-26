@@ -7,6 +7,7 @@ SELECT
         WHEN p.Id_Location = 4 THEN 'Entrada 4'
         WHEN p.Id_Location = 5 THEN 'Entrada 5'
         WHEN p.Id_Location = 7 THEN 'Entrada 7'
+        WHEN p.Id_Location = 6 THEN 'Entrada 6'
         WHEN p.Id_Location = 8 THEN 'Entrada 8'
         WHEN p.Id_Location = 9 THEN 'Entrada 9'
         WHEN p.Id_Location = 10 THEN 'Entrada 10'
